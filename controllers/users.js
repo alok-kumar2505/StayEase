@@ -10,7 +10,7 @@ module.exports.signUp = async (req, res) => {
     let registeredUser = await User.register(newUser, password);
     req.login(registeredUser, (err) => {
       if (err) {
-        next(err);
+        return next(err);
       }
       req.flash("success", "Welcome to StayEase");
       res.redirect("/listings");

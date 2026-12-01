@@ -30,6 +30,7 @@ main().then(() => {
     console.log("Connected to MongoDB Atlas", mongoose.connection.name);
 })
     .catch((err) => {
+        console.error("MongoDB connection error:", err);
         process.exit(1);
     });
 
@@ -39,10 +40,6 @@ async function main() {
     await mongoose.connect(dbUrl, {
         serverSelectionTimeoutMS: 30000,
         socketTimeoutMS: 30000,
-        retryWrites: true,
-        w: "majority",
-        ssl: true,
-        authSource: "admin"
     });
 }
 
@@ -67,9 +64,9 @@ const store= MongoStore.create({
 
 });
 
-store.on("error", () =>{
-console. log ("ERROR in MONGO SESSION STORE", err);
-})
+store.on("error", (err) => {
+    console.log("ERROR in MONGO SESSION STORE", err);
+});
 
 
 const sessionOptions={
@@ -122,6 +119,7 @@ app.use((err, req, res, next) => {
     res.status(statusCode).render("error.ejs", { message, statusCode, currUser: res.locals.currUser })
 })
 
-app.listen(8080, () => {
-    console.log("Server is listening");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+    console.log(`Server is listening on port ${port}`);
 });

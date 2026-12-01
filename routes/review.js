@@ -24,8 +24,8 @@ router.post(
 //review delete route
 router.delete(
   "/:reviewId",
-  isReviewAuthor,
   isLoggedIn,
+  isReviewAuthor,
   wrapAsync(reviewController.deleteReview)
 );
 
